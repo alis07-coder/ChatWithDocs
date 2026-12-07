@@ -4,10 +4,11 @@
 //   doc.sections → [{ headingPath: ["Handbook", "Leave"], text: "..." }, ...]
 //
 // It picks an extractor from the file type, then checks the result isn't empty.
-// PDF and Word support are added in the next tasks.
+// Word support is added in the next task.
 
 import { findDocumentType, SUPPORTED_DOCUMENT_TYPES } from "../documents";
 import { extractMarkdown } from "./markdown";
+import { extractPdf } from "./pdf";
 import { extractPlainText } from "./text";
 import {
   ExtractionError,
@@ -46,6 +47,8 @@ export async function extractText(input: ExtractInput): Promise<ExtractedDocumen
       sections = extractMarkdown(bytes);
       break;
     case "pdf":
+      sections = await extractPdf(bytes);
+      break;
     case "docx":
       throw new ExtractionError(
         "unsupported_type",

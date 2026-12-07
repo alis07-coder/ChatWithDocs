@@ -41,7 +41,8 @@ export type ExtractionErrorCode =
   | "unsupported_type"
   | "empty"
   | "not_text"
-  | "unreadable";
+  | "unreadable"
+  | "no_text_layer";
 
 /** Thrown when a file can't be turned into text. The message is user-friendly. */
 export class ExtractionError extends Error {
